@@ -1,0 +1,6 @@
+{
+    "rewrites": [
+      { "source": "/payment", "destination": "/index.html" },
+      { "source": "/payments", "destination": "/index.html" }
+    ]
+  }
