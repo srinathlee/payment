@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pay — Nyra</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main>
+      <header class="brand">
+        <h1>Secure payment</h1>
+        <p>Complete your appointment payment</p>
+      </header>
+
+      <section id="state-loading" class="card state">
+        <div class="spinner" aria-hidden="true"></div>
+        <h2>Loading payment…</h2>
+        <p>Verifying your link with the hospital.</p>
+      </section>
+
+      <section id="state-error" class="card state hidden">
+        <h2>We could not open this payment</h2>
+        <p id="error-text"></p>
+        <div class="actions" style="margin-top: 1.25rem">
+          <button type="button" class="btn-primary" id="btn-retry">Try again</button>
+        </div>
+      </section>
+
+      <section id="state-content" class="hidden">
+        <div class="card">
+          <p class="hospital-title" id="hospital-name">—</p>
+          <div class="amount-row">
+            <div>
+              <div class="amount" id="amount-display">—</div>
+              <div class="muted" id="currency-label" style="color: var(--muted); font-size: 0.85rem"></div>
+            </div>
+            <span class="status-pill" id="status-pill">—</span>
+          </div>
+          <dl id="details-dl"></dl>
+          <div class="actions">
+            <button type="button" class="btn-primary" id="btn-pay" disabled>
+              Pay with Razorpay
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer>Payments are processed securely by Razorpay.</footer>
+    </main>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
